@@ -1,0 +1,79 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.sc</groupId>
+        <artifactId>smart-campus</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>campus-api</artifactId>
+    <packaging>jar</packaging>
+
+    <properties>
+        <knife4j.version>4.5.0</knife4j.version>
+        <springdoc.version>2.8.8</springdoc.version>
+    </properties>
+    <dependencies>
+        <!-- 公共模块 -->
+        <dependency><groupId>com.sc</groupId><artifactId>campus-common</artifactId><version>${project.version}</version></dependency>
+
+
+        <!-- 业务模块（按需选择） -->
+        <dependency><groupId>com.sc</groupId><artifactId>campus-auth</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.sc</groupId><artifactId>campus-chat</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.sc</groupId><artifactId>campus-services</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.sc</groupId><artifactId>campus-mcp</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.sc</groupId><artifactId>campus-rag</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>com.sc</groupId><artifactId>campus-admin</artifactId><version>${project.version}</version></dependency>
+
+
+        <!-- 基础能力 -->
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-redis</artifactId></dependency>
+        <dependency><groupId>com.baomidou</groupId><artifactId>mybatis-plus-boot-starter</artifactId></dependency>
+        <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId></dependency>
+
+
+        <!-- OpenAPI / Swagger UI -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+            <version>${knife4j.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springdoc</groupId>
+                    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+
+
+        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><optional>true</optional></dependency>
+    </dependencies>
+
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- 避免某些子模块可执行 Jar 合并冲突 -->
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
